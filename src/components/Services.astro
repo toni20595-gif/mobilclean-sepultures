@@ -1,0 +1,128 @@
+---
+const prestations = [
+  {
+    titre: "Nettoyage complet",
+    desc: "Lavage en douceur de la pierre, du socle et des bordures. Élimination des salissures, traces et dépôts.",
+    icon: `<path d="M3 21h18M6 21V8l6-4 6 4v13M9 21v-6h6v6"/>`,
+  },
+  {
+    titre: "Démoussage & anti-lichen",
+    desc: "Traitement des mousses, lichens et verdissures avec des produits adaptés, sans agresser le matériau.",
+    icon: `<path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11z"/>`,
+  },
+  {
+    titre: "Désherbage & pourtour",
+    desc: "Élimination des herbes folles et nettoyage des abords : gravier, bordures et pourtour de la sépulture.",
+    icon: `<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>`,
+  },
+  {
+    titre: "Plaques & ornements",
+    desc: "Plaques, médaillons et vases nettoyés avec soin pour retrouver leur éclat — sans jamais les déposer.",
+    icon: `<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>`,
+  },
+  {
+    titre: "Entretien régulier",
+    desc: "Passages programmés (1 à 4 fois par an). Vous ne vous occupez plus de rien, nous veillons sur le lieu.",
+    icon: `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`,
+  },
+  {
+    titre: "Remise en état",
+    desc: "Sépulture longtemps laissée à l'abandon ? Nettoyage en profondeur pour lui rendre toute sa dignité.",
+    icon: `<path d="M20 6 9 17l-5-5"/><circle cx="12" cy="12" r="10"/>`,
+  },
+];
+---
+
+<section class="prestations" id="prestations">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Nos prestations</span>
+      <h2>Tout ce dont une sépulture a besoin</h2>
+      <p>Du simple nettoyage à l'entretien suivi, avec le même soin et le même respect à chaque intervention.</p>
+    </div>
+
+    <div class="bento-trio">
+      {prestations.map((p, i) => (
+        <div class={`bento-card reveal reveal-delay-${i % 3}`}>
+          <div class="bento-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={p.icon} />
+          </div>
+          <h3>{p.titre}</h3>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="prestations-note reveal">
+      Chaque sépulture est unique : matériau, état, accès, taille.
+      <a href="#contact">Demandez un devis gratuit</a> — nous adaptons l'intervention à votre situation.
+    </p>
+  </div>
+</section>
+
+<style>
+  .prestations {
+    padding-block: var(--section-gap);
+    background: var(--fond);
+  }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 52px;
+    max-width: 600px;
+  }
+  .section-head h2 { color: var(--vert); }
+  .section-head p { color: var(--texte-2); }
+
+  .bento-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .bento-card {
+    background: var(--blanc);
+    border-radius: var(--r-lg);
+    padding: 32px 28px;
+    box-shadow: 0 4px 24px var(--ombre);
+    border: 1px solid rgba(27,77,62,0.05);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+  }
+  .bento-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(27, 77, 62, 0.16);
+  }
+
+  .bento-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, var(--sauge-pale), #D5EEDF);
+    color: var(--vert-royal);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .bento-card h3 { color: var(--vert); margin-bottom: 10px; font-size: 1.2rem; }
+  .bento-card p { color: var(--texte-2); font-size: 0.95rem; line-height: 1.65; }
+
+  .prestations-note {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--texte-2);
+    font-size: 0.98rem;
+  }
+  .prestations-note a {
+    color: var(--vert-royal);
+    font-weight: 600;
+    border-bottom: 2px solid var(--sauge);
+    transition: color 0.2s;
+  }
+  .prestations-note a:hover { color: var(--sauge); }
+
+  @media (max-width: 900px) {
+    .bento-trio { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .bento-trio { grid-template-columns: 1fr; }
+  }
+</style>

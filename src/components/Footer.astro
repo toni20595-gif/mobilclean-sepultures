@@ -1,0 +1,121 @@
+---
+const annee = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="/logo.png" alt="Mobil Clean Sépultures" width="120" height="50" />
+        <span>Sépultures</span>
+      </div>
+      <p>Nettoyage et entretien de pierres tombales et sépultures, avec respect et discrétion. Un service mobile Mobil Clean, en Alsace.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Le service</h4>
+      <ul>
+        <li><a href="#prestations">Prestations</a></li>
+        <li><a href="#formules">Formules & tarifs</a></li>
+        <li><a href="#confiance">Comment ça se passe</a></li>
+        <li><a href="#avis">Témoignages</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <ul>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 19 19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <a href="tel:+33644830555">06 44 83 05 55</a>
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <a href="mailto:Mobilclean68@gmail.com">Mobilclean68@gmail.com</a>
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Alsace · Haut-Rhin et environs</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© {annee} Mobil Clean Sépultures — Tous droits réservés</span>
+      <a href="https://mobilclean.fr" target="_blank" rel="noopener noreferrer">Découvrir Mobil Clean →</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--texte); color: rgba(255,255,255,0.7); }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.4fr;
+    gap: 48px;
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+  .footer-logo { display: flex; align-items: center; gap: 8px; }
+  .footer-logo img { filter: brightness(0) invert(1); opacity: 0.9; }
+  .footer-logo span {
+    font-family: var(--font-titre);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--sauge-clair);
+  }
+  .footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 360px; }
+
+  .footer-links h4, .footer-contact h4 {
+    font-family: var(--font-titre);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--blanc);
+    margin-bottom: 16px;
+  }
+  .footer-links ul, .footer-contact ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a { font-size: 0.9rem; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sauge-clair); }
+
+  .footer-contact li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; }
+  .footer-contact svg { flex-shrink: 0; margin-top: 2px; color: var(--sauge-clair); }
+  .footer-contact a { color: rgba(255,255,255,0.65); transition: color 0.2s; }
+  .footer-contact a:hover { color: var(--sauge-clair); }
+
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 20px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+  }
+  .footer-bottom-inner a { color: rgba(255,255,255,0.55); transition: color 0.2s; }
+  .footer-bottom-inner a:hover { color: var(--sauge-clair); }
+
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom-inner { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>

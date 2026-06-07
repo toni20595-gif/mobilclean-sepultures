@@ -1,0 +1,103 @@
+---
+// Service récemment lancé : aucun faux avis affiché.
+// 👉 PLUS TARD : quand la fiche Google Business sera active, remplacer ce
+// bloc par le widget d'avis Google vérifiés (voir le composant Avis du
+// site mère mobil-clean, section "google-reviews-widget"). L'id #avis et
+// l'emplacement dans la page sont conservés exprès pour ce remplacement.
+---
+
+<section class="avis" id="avis">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Avis clients</span>
+      <h2>Vos avis, bientôt ici</h2>
+      <p>Notre service d'entretien de sépultures vient d'ouvrir en Alsace. Plutôt que d'inventer des témoignages, nous préférons la transparence.</p>
+    </div>
+
+    <div class="avis-soon reveal">
+      <div class="avis-soon-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 48 48">
+          <path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/>
+        </svg>
+      </div>
+      <h3>Nous n'affichons que de vrais avis</h3>
+      <p>
+        Dès nos premières interventions, les <strong>avis Google vérifiés</strong> de nos clients
+        s'afficheront à cet emplacement. En attendant, pas de faux témoignages :
+        votre confiance se mérite, et nous comptons bien la gagner dès la première sépulture.
+      </p>
+      <div class="avis-soon-cta">
+        <a href="#contact" class="btn-primary">Demander un devis</a>
+        <span class="avis-soon-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--or)" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          Soyez parmi nos premiers clients
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .avis {
+    padding-block: var(--section-gap);
+    background: var(--blanc);
+  }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+  .section-head h2 { color: var(--vert); }
+  .section-head p { color: var(--texte-2); }
+
+  .avis-soon {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+    background: var(--fond);
+    border: 1px solid var(--sauge-pale);
+    border-radius: var(--r-xl);
+    padding: clamp(36px, 6vw, 56px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .avis-soon-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--blanc);
+    box-shadow: 0 6px 20px var(--ombre);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .avis-soon h3 { color: var(--vert); font-size: 1.4rem; }
+  .avis-soon p {
+    color: var(--texte-2);
+    line-height: 1.75;
+    max-width: 540px;
+  }
+  .avis-soon p strong { color: var(--vert); font-weight: 600; }
+
+  .avis-soon-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .avis-soon-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texte-2);
+  }
+</style>

@@ -1,0 +1,259 @@
+---
+// ⚠️ PRIX INDICATIFS À VALIDER — calés sur le marché français (nettoyage
+// ponctuel complet 70-200€ ; abonnements multi-passages au-dessus).
+// « dès » car le tarif dépend de la taille / l'état / l'accès de la sépulture.
+const formules = [
+  {
+    id: "ponctuel",
+    nom: "Passage unique",
+    sous: "Un nettoyage, sans abonnement",
+    prefix: "dès",
+    prix: "95",
+    suffixe: "/ intervention",
+    populaire: false,
+    inclus: [
+      "Nettoyage complet de la pierre",
+      "Démoussage & anti-lichen",
+      "Désherbage du pourtour",
+      "Rapport photo avant / après",
+    ],
+    absent: ["Passages programmés", "Tarif préférentiel"],
+  },
+  {
+    id: "serenite",
+    nom: "Sérénité",
+    sous: "Deux entretiens par an",
+    prefix: "dès",
+    prix: "169",
+    suffixe: "/ an",
+    populaire: true,
+    inclus: [
+      "2 passages par an (printemps + Toussaint)",
+      "Nettoyage complet à chaque passage",
+      "Démoussage & anti-lichen",
+      "Désherbage du pourtour",
+      "Rapport photo + tarif préférentiel",
+    ],
+    absent: [],
+  },
+  {
+    id: "memoire",
+    nom: "Mémoire",
+    sous: "Un entretien à chaque saison",
+    prefix: "dès",
+    prix: "299",
+    suffixe: "/ an",
+    populaire: false,
+    inclus: [
+      "4 passages par an (un par saison)",
+      "Nettoyage complet + démoussage",
+      "Désherbage du pourtour",
+      "Sépulture impeccable toute l'année",
+      "Rapport photo détaillé + priorité Toussaint",
+    ],
+    absent: [],
+  },
+];
+---
+
+<section class="formules" id="formules">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Nos formules</span>
+      <h2>Choisissez la tranquillité</h2>
+      <p>
+        Une intervention ponctuelle, ou un entretien suivi tout au long de l'année.
+        Les abonnements sont sans engagement de durée, résiliables à tout moment.
+      </p>
+    </div>
+
+    <div class="cards">
+      {formules.map((f, i) => (
+        <div class={`card reveal reveal-delay-${i % 3} ${f.populaire ? "card-pop" : ""}`}>
+          {f.populaire && <div class="pop-banner">★ Le plus choisi</div>}
+          <div class="card-head">
+            <h3>{f.nom}</h3>
+            <p class="card-sub">{f.sous}</p>
+            <div class="card-price">
+              {f.prefix && <span class="price-prefix">{f.prefix}</span>}
+              <span class="price-currency">€</span>
+              <span class="price-num">{f.prix}</span>
+              <span class="price-suffixe">{f.suffixe}</span>
+            </div>
+          </div>
+
+          <ul class="card-list">
+            {f.inclus.map((item) => (
+              <li class="ok">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {item}
+              </li>
+            ))}
+            {f.absent.map((item) => (
+              <li class="no">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <a href="#contact" class={f.populaire ? "btn-accent card-cta" : "btn-primary card-cta"}>
+            Choisir {f.nom}
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <!-- Prestation ponctuelle -->
+    <div class="ponctuel reveal">
+      <div class="ponctuel-text">
+        <strong>Sépulture laissée à l'abandon ?</strong>
+        <span>Remise en état par un nettoyage en profondeur — <b>devis gratuit</b>, adapté à l'état réel de la pierre.</span>
+      </div>
+      <a href="#contact" class="ponctuel-cta">
+        Demander un devis
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="formules-note reveal">Prix indicatifs — le tarif final dépend de la taille, de l'état et de l'accès à la sépulture. Devis gratuit et sans engagement.</p>
+  </div>
+</section>
+
+<style>
+  .formules {
+    padding-block: var(--section-gap);
+    background: var(--blanc);
+  }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 52px;
+    max-width: 600px;
+  }
+  .section-head h2 { color: var(--vert); }
+  .section-head p { color: var(--texte-2); }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--blanc);
+    border: 1.5px solid rgba(27,77,62,0.12);
+    border-radius: var(--r-xl);
+    padding: 36px 30px;
+    box-shadow: 0 4px 24px var(--ombre);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 50px rgba(27,77,62,0.16); }
+
+  .card-pop {
+    border-color: var(--sauge);
+    box-shadow: 0 18px 50px rgba(82,183,136,0.28);
+    background: linear-gradient(180deg, #FAFFFC 0%, var(--blanc) 100%);
+  }
+  @media (min-width: 901px) {
+    .card-pop { transform: scale(1.04); }
+    .card-pop:hover { transform: scale(1.04) translateY(-6px); }
+  }
+
+  .pop-banner {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, var(--vert-royal), var(--sauge));
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: var(--r-full);
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(82,183,136,0.4);
+  }
+
+  .card-head { border-bottom: 1px solid rgba(27,77,62,0.08); padding-bottom: 24px; margin-bottom: 24px; }
+  .card-head h3 { color: var(--vert); font-size: 1.5rem; }
+  .card-sub { color: var(--texte-2); font-size: 0.9rem; margin-top: 4px; }
+
+  .card-price { display: flex; align-items: baseline; gap: 4px; margin-top: 18px; color: var(--vert); }
+  .price-prefix { font-size: 0.85rem; font-weight: 600; color: var(--texte-2); margin-right: 2px; }
+  .price-currency { font-family: var(--font-titre); font-size: 1.4rem; font-weight: 700; }
+  .price-num { font-family: var(--font-titre); font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .price-suffixe { font-size: 1rem; color: var(--texte-2); font-weight: 500; }
+
+  .card-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    margin-bottom: 28px;
+  }
+  .card-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; line-height: 1.45; }
+  .card-list li svg { flex-shrink: 0; margin-top: 2px; }
+  .card-list li.ok { color: var(--texte); }
+  .card-list li.ok svg { color: var(--sauge); }
+  .card-list li.no { color: var(--gris); }
+  .card-list li.no svg { color: #C7D3CD; }
+
+  .card-cta { justify-content: center; width: 100%; }
+
+  /* Prestation ponctuelle */
+  .ponctuel {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    background: var(--vert);
+    color: white;
+    border-radius: var(--r-xl);
+    padding: 32px 40px;
+  }
+  .ponctuel-text { display: flex; flex-direction: column; gap: 6px; }
+  .ponctuel-text strong { font-family: var(--font-titre); font-size: 1.25rem; font-weight: 700; }
+  .ponctuel-text span { color: rgba(255,255,255,0.82); font-size: 0.95rem; }
+  .ponctuel-text b { color: var(--sauge-clair); font-weight: 700; }
+  .ponctuel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: white;
+    color: var(--vert);
+    font-weight: 700;
+    border-radius: var(--r-full);
+    white-space: nowrap;
+    transition: gap 0.2s ease, transform 0.2s ease;
+  }
+  .ponctuel-cta:hover { gap: 12px; transform: translateY(-2px); }
+
+  .formules-note {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--gris);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+    .ponctuel { flex-direction: column; align-items: flex-start; text-align: left; }
+  }
+</style>

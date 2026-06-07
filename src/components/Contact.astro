@@ -1,0 +1,203 @@
+---
+---
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <div class="contact-deco" aria-hidden="true">
+        <svg width="340" height="340" viewBox="0 0 340 340" fill="none">
+          <circle cx="170" cy="170" r="170" fill="url(#cg)" opacity="0.18"/>
+          <defs>
+            <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#74C69D"/>
+              <stop offset="100%" stop-color="#1B4D3E"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Colonne texte -->
+        <div class="contact-text">
+          <span class="tag contact-tag">Devis gratuit</span>
+          <h2>Confiez-nous leur mémoire</h2>
+          <p>
+            Décrivez-nous la sépulture et votre besoin : nous vous recontactons rapidement
+            avec un devis clair et sans engagement.
+          </p>
+
+          <ul class="contact-coords">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l1.27-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:+33644830555">06 44 83 05 55</a>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <a href="mailto:Mobilclean68@gmail.com">Mobilclean68@gmail.com</a>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Alsace · Haut-Rhin et environs</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Formulaire (Netlify Forms) -->
+        <form
+          class="contact-form"
+          name="devis-sepulture"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="devis-sepulture" />
+          <p class="hidden-field" hidden>
+            <label>Ne pas remplir : <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nom">Nom complet</label>
+              <input type="text" id="nom" name="nom" required placeholder="Votre nom" />
+            </div>
+            <div class="form-group">
+              <label for="tel">Téléphone</label>
+              <input type="tel" id="tel" name="telephone" required placeholder="06 ..." />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="vous@exemple.fr" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formule">Formule souhaitée</label>
+              <select id="formule" name="formule">
+                <option value="">Je ne sais pas encore</option>
+                <option value="ponctuel">Passage unique (sans abonnement)</option>
+                <option value="serenite">Abonnement Sérénité (2×/an)</option>
+                <option value="memoire">Abonnement Mémoire (4×/an)</option>
+                <option value="renovation">Remise en état (sépulture à l'abandon)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cimetiere">Cimetière / commune</label>
+              <input type="text" id="cimetiere" name="cimetiere" placeholder="Ex : Mulhouse" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" rows="3" placeholder="Décrivez la sépulture, son état, l'emplacement..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-accent form-submit">
+            Envoyer ma demande
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+          <p class="form-note">Réponse sous 48h · Sans engagement · Données confidentielles</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: var(--section-gap);
+    background: var(--fond);
+  }
+  .contact-inner {
+    position: relative;
+    background: linear-gradient(140deg, var(--vert) 0%, var(--vert-royal) 100%);
+    border-radius: var(--r-xl);
+    padding: clamp(36px, 6vw, 64px);
+    overflow: hidden;
+  }
+  .contact-deco { position: absolute; right: -90px; top: -90px; pointer-events: none; }
+
+  .contact-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-text { color: white; padding-top: 8px; }
+  .contact-tag {
+    background: rgba(82,183,136,0.2);
+    color: var(--sauge-clair);
+    border: 1px solid rgba(82,183,136,0.3);
+  }
+  .contact-text h2 { color: white; margin: 18px 0 14px; }
+  .contact-text > p { color: rgba(255,255,255,0.8); line-height: 1.7; max-width: 420px; }
+
+  .contact-coords {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .contact-coords li { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.9); font-size: 0.98rem; }
+  .contact-coords svg { color: var(--sauge-clair); flex-shrink: 0; }
+  .contact-coords a { transition: color 0.2s; }
+  .contact-coords a:hover { color: var(--sauge-clair); }
+
+  /* Formulaire */
+  .contact-form {
+    background: var(--blanc);
+    border-radius: var(--r-lg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--texte); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-family: var(--font-corps);
+    font-size: 0.95rem;
+    color: var(--texte);
+    padding: 12px 14px;
+    border: 1.5px solid rgba(27,77,62,0.15);
+    border-radius: var(--r-sm);
+    background: var(--fond);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .form-group textarea { resize: vertical; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--sauge);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.18);
+  }
+
+  .form-submit { justify-content: center; margin-top: 4px; }
+  .form-note { text-align: center; font-size: 0.78rem; color: var(--gris); }
+
+  @media (max-width: 860px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 480px) {
+    .form-row { grid-template-columns: 1fr; }
+    .contact-form { padding: 24px; }
+  }
+</style>

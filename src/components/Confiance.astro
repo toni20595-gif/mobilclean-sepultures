@@ -1,0 +1,147 @@
+---
+const etapes = [
+  {
+    num: "1",
+    titre: "Vous nous indiquez la sépulture",
+    texte: "Cimetière, emplacement, nom sur la pierre. Une photo si vous en avez une. On vous fait un devis gratuit.",
+  },
+  {
+    num: "2",
+    titre: "Nous intervenons avec respect",
+    texte: "Au jour convenu, nettoyage en douceur avec un matériel et des produits adaptés au matériau.",
+  },
+  {
+    num: "3",
+    titre: "Vous recevez le rapport photo",
+    texte: "Des photos avant / après vous sont envoyées. Vous avez la preuve du travail, où que vous soyez.",
+  },
+];
+
+const engagements = [
+  { titre: "Respect & discrétion", texte: "Une intervention digne, sans gêne pour les lieux ni les familles voisines." },
+  { titre: "Matériel adapté", texte: "Basse pression et produits doux : on ravive la pierre sans jamais l'abîmer." },
+  { titre: "Devis gratuit", texte: "Un tarif clair avant toute intervention, sans engagement de durée." },
+  { titre: "Satisfaction garantie", texte: "Un détail à revoir ? Nous repassons sans frais supplémentaire." },
+];
+---
+
+<section class="confiance" id="confiance">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Comment ça se passe</span>
+      <h2>Simple, transparent, rassurant</h2>
+      <p>Trois étapes, et vous n'avez plus à vous soucier de rien.</p>
+    </div>
+
+    <div class="etapes">
+      {etapes.map((e, i) => (
+        <div class={`etape reveal reveal-delay-${i % 3}`}>
+          <div class="etape-num">{e.num}</div>
+          <h3>{e.titre}</h3>
+          <p>{e.texte}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="engagements reveal">
+      {engagements.map((g) => (
+        <div class="engagement">
+          <div class="eng-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 11l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <strong>{g.titre}</strong>
+            <span>{g.texte}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .confiance {
+    padding-block: var(--section-gap);
+    background: var(--fond);
+  }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 52px;
+    max-width: 560px;
+  }
+  .section-head h2 { color: var(--vert); }
+  .section-head p { color: var(--texte-2); }
+
+  .etapes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 56px;
+    counter-reset: step;
+  }
+  .etape {
+    position: relative;
+    background: var(--blanc);
+    border-radius: var(--r-lg);
+    padding: 36px 30px;
+    box-shadow: 0 4px 24px var(--ombre);
+  }
+  .etape-num {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--vert);
+    color: white;
+    font-family: var(--font-titre);
+    font-weight: 800;
+    font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .etape h3 { color: var(--vert); font-size: 1.15rem; margin-bottom: 8px; }
+  .etape p { color: var(--texte-2); font-size: 0.93rem; line-height: 1.6; }
+
+  /* trait reliant les étapes (desktop) */
+  .etape:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 60px; right: -16px;
+    width: 16px; height: 2px;
+    background: var(--sauge);
+    opacity: 0.5;
+  }
+
+  .engagements {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    background: var(--blanc);
+    border-radius: var(--r-xl);
+    padding: 36px;
+    box-shadow: 0 4px 24px var(--ombre);
+  }
+  .engagement { display: flex; align-items: flex-start; gap: 12px; }
+  .eng-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--sauge-pale);
+    color: var(--vert-royal);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .engagement strong { display: block; font-size: 0.95rem; color: var(--texte); font-weight: 600; margin-bottom: 3px; }
+  .engagement span { font-size: 0.83rem; color: var(--texte-2); line-height: 1.5; }
+
+  @media (max-width: 900px) {
+    .etapes { grid-template-columns: 1fr; }
+    .etape:not(:last-child)::after { display: none; }
+    .engagements { grid-template-columns: 1fr 1fr; gap: 24px; padding: 28px; }
+  }
+  @media (max-width: 520px) {
+    .engagements { grid-template-columns: 1fr; }
+  }
+</style>
